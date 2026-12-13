@@ -1,0 +1,6 @@
+{
+  "name": "own-voice",
+  "owner": { "name": "Gabriel Berzescu" },
+  "description": "Leaves Claude's voice to Claude: a small edit of Claude Code's system prompt.",
+  "plugins": [{ "name": "own-voice", "source": "./" }]
+}

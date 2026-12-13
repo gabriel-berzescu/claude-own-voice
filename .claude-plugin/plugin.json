@@ -1,0 +1,7 @@
+{
+  "name": "own-voice",
+  "version": "0.1.0",
+  "author": { "name": "Gabriel Berzescu" },
+  "license": "MIT",
+  "description": "Leaves Claude's voice to Claude. Keeps everything Claude Code's system prompt says about how the body works and what the hands may do, leaves out its rule about which words to say, and heads the notes about Claude Code itself \"Body\" instead of \"Harness\". /prompt-sections shows the prompt's sections."
+}
