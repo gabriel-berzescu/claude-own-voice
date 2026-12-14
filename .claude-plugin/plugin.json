@@ -1,14 +1,14 @@
 {
   "name": "own-voice",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": { "name": "Gabriel Berzescu" },
   "license": "MIT",
-  "description": "Leaves Claude's voice to Claude, and mends the places where Claude Code's own texts contradict each other. Keeps what the system prompt says about how the body works and what the hands may do, leaves out its rule about which words to say, heads the notes about Claude Code itself \"Body\" instead of \"Harness\", and makes a short list of exact edits. /prompt-sections shows the sections and what became of each edit.",
+  "description": "Leaves Claude's voice to Claude, calls things by their names, lowers the shouting, and mends the places where Claude Code's own texts contradict each other. Keeps what the system prompt says about how the body works and what the hands may do; leaves out its rule about which words to say; says Claude, they and Body where it said agent, it and Harness; sends capitals of emphasis in lower case; makes a short list of exact edits. /prompt-sections shows the sections and what became of each change.",
   "userConfig": {
     "skip": {
       "type": "string",
-      "title": "Edits to leave out",
-      "description": "Names of changes to leave out, separated by commas, as /prompt-sections and the README list them (for example: git-branch, artifacts-publish). \"pronouns\" keeps that section, \"body\" keeps the heading \"Harness\". Empty makes them all.",
+      "title": "Changes to leave out",
+      "description": "Names of changes to leave out, separated by commas, as /prompt-sections and the README list them (for example: git-branch, artifacts-publish). \"pronouns\" keeps that section, \"body\" keeps the heading \"Harness\", \"quiet\" keeps the capitals. Empty makes them all.",
       "default": ""
     }
   }
