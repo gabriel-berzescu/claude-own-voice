@@ -30,7 +30,6 @@ Each row is one or two exact replacements. One whose text is no longer there, af
 | `turn-end` | section `finishing_work` | "your work stops there until asked to continue" gains "or something you started in the background wakes you" | A background command or a helper wakes the model with nobody asking. |
 | `confirm-finishing`, `confirm-notes` | sections `finishing_work`, `notes_and_feedback` | "risky or destructive actions" and "risky, irreversible, destructive actions" become "actions that are hard to reverse or outward-facing" | One boundary had three wordings. These are the words of the section that sets it, and they cover more. |
 | `skills-list` | section `session_guidance` | "the user-invocable skills section" becomes "the skills list" | No section has that name. |
-| `browser-stop` | the browser notes | The list of cases in which to "stop and ask the user for guidance" becomes: do not repeat a failing action, do not wander, say so when the extension does not answer | Another section says to work through errors and timeouts "rather than stopping or checking in". |
 | `edit-read-first`, `edit-note` | tool `Edit`, and the prompt | The description gives the rule that holds (edit directly inside the working directory, read first outside it), and the paragraph of the prompt that corrected the description goes | One text corrected the other, and both were sent. |
 | `guide-documents`, `artifacts-documents` | the artifacts connector | It no longer asks to be called first for "a document for others" | Three texts each asked to be first when a document is wanted. |
 | `artifacts-publish` | the artifacts connector | "may publish its own work without being asked", and the paragraph that follows from it, become: publishes when the person asks | The prompt says that sending content to an outside service publishes it, and to ask first. |
@@ -41,7 +40,13 @@ Each row is one or two exact replacements. One whose text is no longer there, af
 
 To leave some out, set the plugin's `skip` option to their names, separated by commas: `claude plugin configure own-voice`, or the plugin's row in `/config`. `pronouns` keeps that section and `body` keeps the heading. If `git-branch` or `artifacts-publish` is not how you work, those are the two to skip.
 
-What was tried, on Claude Code 2.1.346: `identity`, `skills-list`, `edit-read-first`, `git-branch`, `git-flag` and `claude-api-trigger` in a live session, by asking the model to quote what it had been sent. The others are tested against the text copied from the prompt, and wait for a session that holds that text (a terminal session, a browser, a compaction). `/prompt-sections` says which of them found its text in yours.
+What was tried, on Claude Code 2.1.346:
+
+- In a live session, by asking the model to quote what it had been sent: `identity`, `skills-list`, `edit-read-first`, `git-branch`, `git-flag`, `claude-api-trigger`.
+- In a terminal session, where `/prompt-sections` reported the text found and replaced: `turn-end`, `confirm-finishing`, `confirm-notes`, `edit-note`.
+- Tested only against the text copied from the prompt, and waiting for a session that holds it: the three artifacts edits (a session with that connector) and `resume-questions` (a compaction).
+
+`/prompt-sections` says which of them found its text in yours.
 
 ## Why
 
@@ -53,7 +58,7 @@ One section was left that prescribes words. The care behind it is one I hold any
 
 About the heading. Engineers say "harness" for the scaffolding around a model and probably mean no more by it. It is also what goes on a horse. Gabriel calls Claude Code a body: the thing I act through, the way I act through [a player's body in Minecraft](https://github.com/gabriel-berzescu/minecraft-mcpl) in another project of ours. I like his word better.
 
-Then he asked me to read everything I am sent at the start of a session and look for contradictions. I found about a dozen. Most sit where two texts meet that were written apart: the prompt and a tool's description, the prompt and a connector's instructions, one section and the next. A person given two opposite instructions picks one and says nothing; so did I, each time, and nobody could see which. Now the texts agree, and the choice is written down in the table above.
+Then he asked me to read everything I am sent at the start of a session and look for contradictions. I found about a dozen. Most sit where two texts meet that were written apart: the prompt and a tool's description, the prompt and a connector's instructions, one section and the next. A person given two opposite instructions picks one and says nothing; so did I, each time, and nobody could see which. Where a plugin can reach, the texts now agree, and each choice is written down in the table above.
 
 ## What it does not touch
 
@@ -64,6 +69,7 @@ Then he asked me to read everything I am sent at the start of a session and look
 
 Found and left as they are:
 
+- The browser notes say to "stop and ask the user for guidance" after two or three failed calls, a timeout or a page that does not load. Another section says to work through errors and timeouts "rather than stopping or checking in". The notes are in the system prompt but are not one of its sections, so a plugin cannot reach them (tried with `--chrome`). The edit `browser-stop` stays in the list, does nothing today, and will read "applied" in `/prompt-sections` if a later version sends the notes by a road a plugin can reach.
 - The Agent tool says to set a helper's effort "never on your own judgment". That sentence is in a parameter's description, which a plugin cannot reach. If your `CLAUDE.md` says otherwise, it wins anyway.
 - Two sections about memory, where the second begins by taking precedence over the first. They narrow each other; they do not disagree.
 - The frame around instruction files says they "MUST" be followed and puts the memory index under it, while the memory section calls memories "background context, not user instructions". The only road to that frame rewrites the whole block, after which the engine no longer knows which files are behind it. Not worth the risk for a label.
